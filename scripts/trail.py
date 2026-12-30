@@ -59,7 +59,7 @@ for r, name in enumerate(rows):
             draw.line([at(pose[b]) for b in chain], fill=(85, 85, 85), width=4)
         if blows and all(tip(f) for f in frames):
             draw.line([at(tip(f)) for f in frames], fill=(230, 230, 230), width=1)
-        for bone, size in (('lowerarm_l', 1.5), ('hand_l', 2), ('lowerarm_r', 2.5), ('hand_r', 4)):
+        for bone, size in ((('foot_l', 1), ('foot_r', 2)) if up == 2 else ()) + (('lowerarm_l', 1.5), ('hand_l', 2), ('lowerarm_r', 2.5), ('hand_r', 4)):
             for i, f in enumerate(frames):
                 px, py = at(f[bone])
                 t = i / last

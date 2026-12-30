@@ -70,6 +70,52 @@ def into_body(f, q):
     return deep
 
 
+def whole_body(n, frames, point):
+    """trunk, head, hips, knees and feet; ahead is Y, up is Z"""
+    def spread(what, values):
+        n[f'{what}, least, deg'], n[f'{what}, most, deg'] = min(values), max(values)
+
+    flat = lambda f, a, b: math.degrees(math.atan2(f[b][1] - f[a][1], f[b][0] - f[a][0]))
+    trunk = [sub(f['spine_05'], f['pelvis']) for f in frames]
+    spread('trunk leans ahead', [math.degrees(math.atan2(v[1], v[2])) for v in trunk])
+    spread('trunk leans to his left', [math.degrees(math.atan2(v[0], v[2])) for v in trunk])
+    neck = [angle(sub(f['head'], f['spine_05']), t) for f, t in zip(frames, trunk)]
+    n['head bends off the trunk, deg'] = max(neck)
+    point('head off the trunk, deg', neck, 50)
+    twist = [abs((flat(f, 'upperarm_l', 'upperarm_r') - flat(f, 'thigh_l', 'thigh_r') + 180) % 360 - 180) for f in frames]
+    n['shoulders turn against the hips, deg'] = max(twist)
+    point('shoulders against hips, deg', twist, 60)
+    height = [f['pelvis'][2] for f in frames]
+    n['hips go up and down, cm'] = max(height) - min(height)
+    for joint, word in (('pelvis', 'hips'), ('head', 'head'), ('foot_r', 'right foot'), ('foot_l', 'left foot')):
+        v = [size(sub(b[joint], a[joint])) * 30 for a, b in zip(frames, frames[1:])]
+        jumps = [0] + [v[i] if min(v[i] - v[i - 1], v[i] - v[i + 1]) > max(100, .35 * v[i]) else 0 for i in range(1, len(v) - 1)]
+        n[f'{word}, jerks'] = sum(x > 0 for x in jumps)
+        point(f'{word} jerks, cm/s', jumps)
+    for q, side in (('r', 'right'), ('l', 'left')):
+        bend = [angle(sub(f['calf_' + q], f['thigh_' + q]), sub(f['foot_' + q], f['calf_' + q])) for f in frames]
+        spread(f'{side} knee bends', bend)
+        # Which way it bends: the knee lies ahead of the line from hip to ankle, seen the way the hips look.
+        wrong, inward = [], []
+        for f in frames:
+            hip, knee, foot = f['thigh_' + q], f['calf_' + q], f['foot_' + q]
+            line = sub(foot, hip)
+            off = sub(sub(knee, hip), [x * dot(sub(knee, hip), line) / max(dot(line, line), 1e-6) for x in line])
+            across = sub(f['thigh_l'], f['thigh_r'])
+            across = [x / max(size(across), 1e-6) for x in across]
+            # Square to the leg and to the hips: where a knee may go.
+            ahead = [line[1] * across[2] - line[2] * across[1], line[2] * across[0] - line[0] * across[2], line[0] * across[1] - line[1] * across[0]]
+            wrong.append(dot(off, ahead) / max(size(ahead), 1e-6))
+            inward.append(dot(off, across) * (1 if q == 'r' else -1))
+        n[f'{side} knee the wrong way, cm'] = max(0, max(wrong))
+        n[f'{side} knee falls inward, cm'] = max(0, max(inward))
+        point(f'{side} knee the wrong way, cm', wrong, 2)
+        point(f'{side} knee inward, cm', inward, 10)
+    legs = [10 - min(near(p, f['calf_l'], f['foot_l']) for p in between(f['calf_r'], f['foot_r'], 9)) for f in frames]
+    n['shins into each other, cm'] = max(0, max(legs))
+    point('shins into each other, cm', legs, 2)
+
+
 def numbers(name, frames, worst):
     n = {}
 
@@ -121,6 +167,7 @@ def numbers(name, frames, worst):
         if flame:
             n['flame from the head, cm'] = min(flame)
             n['torch leans, deg'] = max(falls)
+    whole_body(n, frames, point)
     worn = {k for f in frames for k in f.get('worn', {})}
     if worn:
         legs, hands = [], []

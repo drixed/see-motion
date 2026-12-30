@@ -10,12 +10,13 @@ You cannot watch video: you get single pictures. Stiffness, jerks and too wide a
 ## Steps
 
 1. **Record the joints 30 times a second** in the character's own space, in the running game, led by the real input: pelvis, chest, head, shoulders, elbows, hands, knees, feet. Add what he holds (blade, shield, flame) when it may touch him.
-2. **Draw one picture for each movement:** paths of fists and elbows from the side and from above (a dot a frame: far apart is fast), and their speed over time.
-3. **Compare with a neighbour, never only with "before":** run with walk, sprint with run, a new weapon with an approved one, ours with the raw recording of a man.
-4. **Look at pictures close up** from the front, the side and behind, at the frames the numbers point to. For turning, also from above.
-5. **Film every state the change can reach:** standing, walking, running, sprinting, crouched; passing from one into another, stopping, turning about; up and down a slope and stairs; light and heavy blow; bare hands and each thing; shield on the arm and on the back; torch.
-6. **Turn a fault the user found into a check** that fails on the faulty version and passes on the cured one.
-7. **Say plainly what was not filmed**, and let the user judge the living motion.
+2. **Judge the whole body, not only the part complained of:** hips, trunk and head, then knees and feet, then arms and what he holds. A fault in the arms often begins in the hips.
+3. **Draw one picture for each movement:** paths of fists, elbows and feet from the side and from above (a dot a frame: far apart is fast), and their speed over time.
+4. **Compare with a neighbour, never only with "before":** run with walk, sprint with run, a new weapon with an approved one, ours with the raw recording of a man.
+5. **Look at pictures close up** from the front, the side and behind, at the frames the numbers point to. For turning, also from above.
+6. **Film every state the change can reach:** standing, walking, running, sprinting, crouched; passing from one into another, stopping, turning about; up and down a slope and stairs; light and heavy blow; bare hands and each thing; shield on the arm and on the back; torch.
+7. **Turn a fault the user found into a check** that fails on the faulty version and passes on the cured one.
+8. **Say plainly what was not filmed**, and let the user judge the living motion.
 
 ## What the numbers mean
 
@@ -33,6 +34,13 @@ You cannot watch video: you get single pictures. Stiffness, jerks and too wide a
 | The thing is 5 cm and more off the fist at rest (good: under 1) | He holds it at the wrist, not in the fist |
 | A torch leans over 90 degrees | It hangs flame down |
 | Wrist bent 25 degrees and more | A broken wrist |
+| A knee goes 2 cm and more the wrong way | It bends backwards. In a blow it can also mean that the hips have turned off the foot: look at the frame |
+| A knee falls over 10 cm inward (walking and running: under 5) | Knock-kneed, a twisted leg |
+| Shins into each other | The legs pass through one another |
+| Shoulders turn over 60 degrees against the hips (walking and running: 20 to 35) | He is wrung at the waist |
+| Head over 50 degrees off the trunk | A broken neck |
+| Hips or head jerk | The whole body shakes or drops: stairs, a bad passage between two movements |
+| Trunk leans otherwise than in the neighbouring movement | He falls ahead, back or aside |
 | A standing foot moves over the ground | Sliding |
 
 These thresholds come from one hero; take the approved movements of the project as the measure.
